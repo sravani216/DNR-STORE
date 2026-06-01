@@ -1,0 +1,1043 @@
+/* ==========================================================================
+   1. DESIGN SYSTEM VARIABLES
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #121212;
+    --accent-gold: #d4af37;
+    --accent-gold-hover: #b8952e;
+    --text-main: #f5f5f5;
+    --text-muted: #a0a0a0;
+    --border-color: #222222;
+
+    /* Typography Upgrades */
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Layout Spacing & Motion */
+    --transition-smooth: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    --max-width: 1200px;
+}
+
+/* ==========================================================================
+   2. GLOBAL RESET & BASE STYLES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--text-main);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-smooth);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Premium Button Architecture */
+.btn {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-primary {
+    background-color: var(--accent-gold);
+    color: #000000;
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.1);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border-color: #444444;
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-main);
+    background-color: var(--text-main);
+    color: var(--bg-primary);
+}
+
+/* ==========================================================================
+   3. NAVIGATION STYLING
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition-smooth);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 90px;
+}
+
+/* Left Logo Circle Frame */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #111111;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.nav-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nav-logo:hover {
+    transform: scale(0.92) rotate(15deg);
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+}
+
+.nav-menu ul {
+    display: flex;
+    gap: 3.5rem;
+}
+
+.nav-menu a {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--accent-gold);
+}
+
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.hamburger-menu .bar {
+    width: 100%;
+    height: 1px;
+    background-color: var(--text-main);
+}
+
+/* ==========================================================================
+   4. HOMEPAGE CONTENT IMPLEMENTATION
+   ========================================================================== */
+.section-padding {
+    padding: 9rem 0;
+}
+
+.section-tagline {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--accent-gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.section-title {
+    font-size: 3.2rem;
+    line-height: 1.15;
+    margin-bottom: 2rem;
+}
+
+/* --- HERO COMPONENT --- */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(circle at center, #161616 0%, var(--bg-primary) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+.hero-title {
+    font-size: 5.5rem;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.text-gold {
+    color: var(--accent-gold);
+    font-style: italic; /* Adds gorgeous luxury accent contrast */
+}
+
+.hero-subtitle {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 3.5rem;
+    max-width: 520px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* --- EDITORIAL BRAND INTRO & IMAGE FRAME --- */
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 6rem;
+    align-items: center;
+}
+
+.section-desc {
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+/* Aesthetic Image Outer Box Wrapper */
+.intro-image-wrapper {
+    position: relative;
+    padding: 1.5rem;
+}
+
+/* Luxurious background frame backdrop lines */
+.editorial-frame-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 85%;
+    height: 90%;
+    border: 1px solid var(--accent-gold);
+    opacity: 0.3;
+    z-index: 1;
+    transition: var(--transition-smooth);
+}
+
+/* Picture Cropping Engine Container */
+.intro-image-box {
+    position: relative;
+    z-index: 2;
+    aspect-ratio: 2 / 3; /* Perfectly balanced luxury fashion card proportion */
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.intro-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(15%); /* Gives it an editorial, high-end look */
+    transition: var(--transition-smooth);
+}
+
+/* Dark subtle interactive overlay veil */
+.image-luxury-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 60%, rgba(10, 10, 10, 0.4));
+    pointer-events: none;
+    transition: var(--transition-smooth);
+}
+
+/* COMBINED INTERACTIVE IMAGE HOVER TRIGGERS */
+.intro-image-wrapper:hover .intro-img {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+}
+
+.intro-image-wrapper:hover .editorial-frame-bg {
+    transform: translate(15px, 15px);
+    opacity: 0.7;
+}
+
+/* --- FEATURED PRODUCTS PREVIEW --- */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 5rem;
+}
+
+.view-all-link {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-main);
+    border-bottom: 1px solid #333;
+    padding-bottom: 6px;
+}
+
+.view-all-link:hover {
+    color: var(--accent-gold);
+    border-color: var(--accent-gold);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
+.product-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    transition: var(--transition-smooth);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.product-img-wrapper {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background-color: #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.placeholder-img-graphic {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: #1f1f1f;
+    letter-spacing: 0.15em;
+}
+
+.product-info {
+    padding: 1.75rem;
+}
+
+.product-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+    text-transform: none; /* Keeps product names graceful */
+}
+
+.product-price {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--accent-gold);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   5. FOOTER STYLING
+   ========================================================================== */
+.main-footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: 6rem 0 2.5rem 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 5rem;
+}
+
+.footer-logo {
+    height: 38px;
+    margin-bottom: 1.5rem;
+}
+
+.footer-brand-desc {
+    color: var(--text-muted);
+    max-width: 300px;
+    font-size: 0.85rem;
+    font-weight: 300;
+}
+
+.footer-links-column h4 {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    margin-bottom: 1.75rem;
+    color: var(--text-main);
+}
+
+.footer-links-column ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.footer-links-column a {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 300;
+}
+
+.footer-links-column a:hover {
+    color: var(--accent-gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    padding-top: 2.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE SKELETON QUERIES (DESKTOP / TABLET)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .section-title { font-size: 2.5rem; }
+    .hero-title { font-size: 4rem; }
+    .intro-grid { grid-template-columns: 1fr; gap: 4rem; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ==========================================================================
+   7. COLLECTION PAGE STYLING
+   ========================================================================== */
+.collection-main {
+    padding-top: 90px;
+}
+
+.collection-hero {
+    padding: 6rem 0 3rem 0;
+    text-align: center;
+}
+
+.collection-title {
+    font-size: 4rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.product-counter {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* --- FILTER & SEARCH BAR LAYOUT --- */
+.controls-section {
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    margin-bottom: 4rem;
+}
+
+.controls-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.filter-group {
+    display: flex;
+    gap: 2rem;
+}
+
+.filter-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: var(--transition-smooth);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    color: var(--accent-gold);
+}
+
+.filter-btn.active {
+    border-color: var(--accent-gold);
+}
+
+.search-box-wrapper {
+    position: relative;
+    width: 280px;
+}
+
+.search-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #333;
+    padding: 0.5rem 0;
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.search-input::placeholder {
+    color: #555;
+}
+
+.search-input:focus {
+    border-color: var(--text-muted);
+}
+
+/* --- LUXURY OVERLAY EFFECTS FOR CARDS --- */
+.product-img-wrapper {
+    position: relative;
+}
+
+.view-piece-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 10, 10, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.view-piece-link {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #000;
+    background-color: var(--text-main);
+    padding: 0.8rem 1.8rem;
+    transform: translateY(15px);
+    transition: var(--transition-smooth);
+}
+
+.product-card:hover .view-piece-overlay {
+    opacity: 1;
+}
+
+.product-card:hover .view-piece-link {
+    transform: translateY(0);
+}
+
+.product-card:hover .view-piece-link:hover {
+    background-color: var(--accent-gold);
+}
+
+/* ==========================================================================
+   8. PRODUCT DETAILS PAGE STYLING
+   ========================================================================== */
+.product-detail-main {
+    padding-top: 90px;
+    padding-bottom: 9rem;
+}
+
+.product-detail-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 6rem;
+    align-items: start;
+    margin-top: 4rem;
+}
+
+.detail-img-wrapper {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background-color: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.detail-placeholder-graphic {
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    color: #1a1a1a;
+    letter-spacing: 0.2em;
+}
+
+.detail-product-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+    text-transform: none;
+}
+
+.detail-product-price {
+    font-family: var(--font-body);
+    font-size: 1.3rem;
+    color: var(--accent-gold);
+    font-weight: 500;
+    margin-bottom: 2rem;
+}
+
+.detail-divider {
+    width: 100%;
+    height: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    margin-bottom: 2rem;
+}
+
+.detail-product-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 3rem;
+}
+
+.spec-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.size-chips-wrapper {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 4rem;
+}
+
+.size-chip {
+    background: transparent;
+    border: 1px solid #333;
+    color: var(--text-main);
+    width: 50px;
+    height: 50px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 400;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.size-chip:hover {
+    border-color: var(--text-muted);
+}
+
+.size-chip.active {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+    background-color: rgba(212, 175, 55, 0.02);
+}
+
+.btn-whatsapp {
+    background-color: transparent;
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.2rem 2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.whatsapp-icon {
+    width: 18px;
+    height: 18px;
+    transition: var(--transition-smooth);
+}
+
+.btn-whatsapp:hover {
+    background-color: var(--accent-gold);
+    color: #000000;
+    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.15);
+}
+
+/* ==========================================================================
+   9. ABOUT & CONTACT SUBPAGES COMPONENT STYLING
+   ========================================================================== */
+.about-main, .contact-main {
+    padding-top: 90px;
+}
+
+.values-section {
+    padding: 4rem 0 9rem 0;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.value-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    padding: 3.5rem;
+    transition: var(--transition-smooth);
+}
+
+.value-card:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+.value-card h3 {
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    text-transform: none;
+}
+
+.value-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.7;
+}
+
+.value-num {
+    font-family: var(--font-heading);
+    color: var(--accent-gold);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+}
+
+.contact-section {
+    padding: 6rem 0 9rem 0;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 7rem;
+    align-items: start;
+}
+
+.luxury-form {
+    margin-top: 2rem;
+}
+
+.form-row {
+    margin-bottom: 2rem;
+}
+
+.form-input {
+    width: 100%;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    padding: 1.1rem 1.5rem;
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.form-input:focus {
+    border-color: var(--accent-gold);
+    background-color: #161616;
+}
+
+.form-textarea {
+    resize: none;
+}
+
+.contact-info-channels {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.info-channel-block h4 {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+}
+
+.channel-link-text {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-weight: 300;
+}
+
+.channel-link-text:hover {
+    color: var(--text-main);
+}
+
+.social-links-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.social-text-link {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 300;
+}
+
+.social-text-link:hover {
+    color: var(--accent-gold);
+}
+
+.social-bullet {
+    color: #333;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 992px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 5rem;
+    }
+    .values-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .value-card {
+        padding: 2.5rem;
+    }
+}
+
+/* ==========================================================================
+   10. LUXURY SOCIAL VISUAL VECTOR ICON SYSTEM
+   ========================================================================== */
+.footer-social-row {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.footer-social-icon-link {
+    color: var(--text-muted);
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    transition: var(--transition-smooth);
+}
+
+.footer-social-icon-link:hover {
+    color: var(--accent-gold);
+    transform: translateY(-3px);
+}
+
+.contact-social-icons-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 0.75rem;
+}
+
+.contact-icon-row-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    font-weight: 300;
+    width: fit-content;
+    transition: var(--transition-smooth);
+}
+
+.contact-inline-svg {
+    width: 20px;
+    height: 20px;
+}
+
+.contact-icon-row-link:hover {
+    color: var(--accent-gold);
+    transform: translateX(5px);
+}
+
+/* ==========================================================================
+   11. ADVANCED MOBILE NAV MENU RESPONSIVENESS (INTEGRATED)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .nav-container {
+        height: 80px;
+    }
+
+    /* Convert link navigation to smooth luxury fullscreen slide-out backdrop */
+    .nav-menu {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        height: 0; /* Keeps drawer locked shut by default */
+        background-color: rgba(10, 10, 10, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        overflow: hidden;
+        transition: height 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        border-bottom: 1px solid transparent;
+        z-index: 999;
+    }
+
+    /* Activated seamlessly by app.js click engine scripts */
+    .nav-menu.mobile-active {
+        height: calc(100vh - 80px);
+        border-color: var(--border-color);
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3rem;
+        padding-top: 5rem;
+    }
+
+    .nav-menu a {
+        font-size: 1.2rem; /* Clean large responsive touch targets */
+    }
+
+    /* Core grid/layout mobile adjustments */
+    .controls-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+    
+    .search-box-wrapper {
+        width: 100%;
+    }
+    
+    .collection-title {
+        font-size: 3rem;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Hamburger Lines turning cleanly into a gold 'X' frame */
+    .hamburger-menu {
+        display: flex;
+    }
+
+    .hamburger-menu.open .bar:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+        background-color: var(--accent-gold);
+    }
+
+    .hamburger-menu.open .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger-menu.open .bar:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+        background-color: var(--accent-gold);
+    }
+}
