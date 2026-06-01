@@ -1,0 +1,56 @@
+[
+    {
+        "id": "sig-luxury-tee",
+        "title": "Signature Luxury Oversized Tee",
+        "price": "₹2,499",
+        "numericPrice": 2499,
+        "category": "oversized",
+        "description": "Cut from ultra-heavyweight 280 GSM French Terry cotton, the Signature Luxury Oversized Tee features a pronounced drop-shoulder silhouette, a dense ribbed crewneck collar, and a clean raw-edge aesthetic shift.",
+        "image": "images/logo.png"
+    },
+    {
+        "id": "cyber-matte-black",
+        "title": "Cybernetic Matte Black Tee",
+        "price": "₹2,799",
+        "numericPrice": 2799,
+        "category": "signature",
+        "description": "An aggressive, tech-wear inspired silhouette featuring premium industrial line aesthetics. Crafted with double-combed long-staple luxury cotton for an exceptionally smooth, uniform drape.",
+        "image": "images/logo.png"
+    },
+    {
+        "id": "gold-monogram-essential",
+        "title": "Champagne Gold Monogram Essential",
+        "price": "₹2,599",
+        "numericPrice": 2599,
+        "category": "signature",
+        "description": "Featuring a subtle, high-density embroidered DNR monogram emblem in premium metallic champagne gold stitching. The ultimate minimalist statement piece for layered street luxury.",
+        "image": "images/logo.png"
+    },
+    {
+        "id": "heavyweight-slate-drop",
+        "title": "Heavyweight Drop-Shoulder Slate",
+        "price": "₹2,499",
+        "numericPrice": 2499,
+        "category": "oversized",
+        "description": "A washed structural concrete-slate gray essential. Features a loose, boxy silhouette with relaxed shoulders and an elegant heavy-knit feel that holds its composure naturally.",
+        "image": "images/logo.png"
+    },
+    {
+        "id": "vanguard-cyber-tee",
+        "title": "Vanguard Graphic Cyber Tee",
+        "price": "₹2,899",
+        "numericPrice": 2899,
+        "category": "signature",
+        "description": "Expressive street geometry layouts meets luxury fabrication standards. Detailed structural stitch enhancements along the seams create an elevated, technical modular outfit profile.",
+        "image": "images/logo.png"
+    },
+    {
+        "id": "minimalist-boxy-tee",
+        "title": "Minimalist Raw Hem Boxy Tee",
+        "price": "₹2,399",
+        "numericPrice": 2399,
+        "category": "oversized",
+        "description": "Engineered with a clean, shorter boxy length cut ideal for high-waisted look stylings. Features raw split hems and our signature dense construction profile.",
+        "image": "images/logo.png"
+    }
+]
